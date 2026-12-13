@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## Unreleased
+
+### Changed
+
+- README rewritten to be easier to follow: what you need, installation in
+  numbered steps, what to do when a game doesn't run well, and all options.
+  Special cases moved to `docs/troubleshooting.md`, background (series side
+  by side, keep file, changed files, undo, exit codes) to
+  `docs/how-it-works.md`, and the developer notes to `CONTRIBUTING.md`.
+- The docs now say how to update the script itself (download it again),
+  that `--install` and the offer of older series also add to the keep file,
+  that clean-up suggests yes when every listed version is of the wrong
+  type for this PC, that `--install` protects a series only as a whole (an
+  older build of it is still offered for deletion), and that only a wrong
+  default is fixed automatically, not a wrong version a single game uses.
+- New answers for "Steam was not found", a missing program, GE-Proton not
+  showing up in Steam's list, and `--auto` before the one-time setup.
