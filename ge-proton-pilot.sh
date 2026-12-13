@@ -706,13 +706,15 @@ EOF
 }
 
 check_requirements() {
-    local cmd status
+    local cmd pkg status
     for cmd in curl python3 sha512sum tar; do
         if ! command -v "$cmd" >/dev/null; then
             section "Problem"
             fail "A required program is missing: ${B}$cmd${R}"
             line "Install it by typing this into a terminal:"
-            line "  ${B}sudo apt install $cmd${R}"
+            pkg="$cmd"
+            [[ "$cmd" == sha512sum ]] && pkg=coreutils  # there is no package called sha512sum
+            line "  ${B}sudo apt install $pkg${R}"
             finish 1
         fi
     done

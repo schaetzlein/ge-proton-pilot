@@ -594,6 +594,15 @@ test_rate_limit() {
     assert_output "try again after"
 }
 
+test_missing_sha512sum_names_its_package() {
+    mkdir -p "$WORK/bin"
+    ln -s "$(command -v bash)" "$(command -v python3)" "$TESTS_DIR/fakebin/curl" "$TESTS_DIR/fakebin/uname" "$WORK/bin/"
+    PATH="$WORK/bin" run_script '\n'
+    assert_status 1 &&
+    assert_output "A required program is missing: sha512sum" &&
+    assert_output "sudo apt install coreutils"
+}
+
 test_github_error() {
     publish_release "$LATEST"
     write_config proton_experimental

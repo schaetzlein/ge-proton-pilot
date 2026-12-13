@@ -30,3 +30,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `--install GE-Proton10-20`) for deletion on the next run when a newer
   build of the same series was installed. Such builds are now kept; the
   keep file lists them by name.
+- If `sha512sum` was missing, the script suggested
+  `sudo apt install sha512sum`, a package that doesn't exist. It now
+  suggests `coreutils`.
