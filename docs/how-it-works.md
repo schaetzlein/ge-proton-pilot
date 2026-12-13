@@ -141,10 +141,9 @@ The options are listed in the [README](../README.md#all-options). Exit codes:
 | 3    | `--auto` only: Steam is running, so nothing was changed |
 | 10   | `--check` only: an update is available, or installed but not used by Steam yet |
 
-`--check` can only tell that Steam isn't using the newest version yet after
-the [one-time setup in Steam](../README.md#step-3-one-time-setup-in-steam-only-if-the-script-asks).
-Before that, `--auto` installs the newest version but stops with code 1 and
-shows the setup steps.
+If the [one-time setup in Steam](../README.md#step-3-one-time-setup-in-steam-only-if-the-script-asks)
+hasn't been done yet, `--check` returns 10 and says so, and `--auto`
+installs the newest version but stops with code 1 and shows the setup steps.
 
 Example: check, and update only if there is something to do:
 

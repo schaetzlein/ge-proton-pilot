@@ -444,6 +444,15 @@ test_check_up_to_date() {
     assert_output "Up to date: $NEW"
 }
 
+test_check_installed_but_steam_not_set_up() {
+    publish_release "$LATEST"
+    add_installed "$NEW"
+    write_config_without_mapping
+    run_script '' --check
+    assert_status 10 &&
+    assert_output "one-time setup in Steam needed"
+}
+
 test_auto_installs_and_sets_default() {
     publish_release "$LATEST"
     add_installed "$OLD"

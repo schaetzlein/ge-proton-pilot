@@ -868,7 +868,10 @@ run_check() {
     if ! contains "$latest" "${usable[@]}"; then
         echo "Update available: $latest"
         exit 10
-    elif [[ "$current_default" != "$latest" ]] && (( has_mapping )); then
+    elif (( ! has_mapping )); then
+        echo "$latest is installed, but Steam isn't using it yet (one-time setup in Steam needed)."
+        exit 10
+    elif [[ "$current_default" != "$latest" ]]; then
         echo "$latest is installed, but Steam isn't using it yet."
         exit 10
     fi

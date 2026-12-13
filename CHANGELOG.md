@@ -21,3 +21,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   default is fixed automatically, not a wrong version a single game uses.
 - New answers for "Steam was not found", a missing program, GE-Proton not
   showing up in Steam's list, and `--auto` before the one-time setup.
+
+### Fixed
+
+- `--check` returned 0 ("Up to date") when the newest version was installed
+  but Steam had never saved a compatibility setting, so Steam wasn't using
+  it. It now returns 10 and says that the one-time setup in Steam is needed.
