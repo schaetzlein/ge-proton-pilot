@@ -22,7 +22,8 @@ declare -A STEAM_PATHS=(
 declare -A STEAM_LABELS=([native]="Steam (standard install)" [flatpak]="Steam (Flatpak)" [snap]="Steam (Snap)")
 STEAM_KIND="" STEAM_DIR="" COMPAT_DIR="" CONFIG_VDF="" STEAM_CMD=()
 API_URL="https://api.github.com/repos/GloriousEggroll/proton-ge-custom/releases/latest"
-# Older series the user chose to keep (one series number per line)
+# Older series the user chose to keep (one series number per line), and
+# exact builds installed with --install (one name per line)
 KEEP_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/ge-proton-pilot/keep"
 case "$(uname -m)" in aarch64|arm64) HOST_ARCH=arm ;; *) HOST_ARCH=x86 ;; esac
 
@@ -496,15 +497,15 @@ switch_series() {  # switch_series NAME -> offer to move games on older builds o
     offer_start_steam
 }
 
-keep_series() {  # keep_series SERIES -> don't offer to delete this series again
-    grep -qx "$1" "$KEEP_FILE" 2>/dev/null && return 0
+keep_series() {  # keep_series SERIES|BUILD -> don't offer to delete this series or build again
+    grep -qxF -- "$1" "$KEEP_FILE" 2>/dev/null && return 0
     mkdir -p "${KEEP_FILE%/*}" 2>/dev/null && echo "$1" >> "$KEEP_FILE" 2>/dev/null
 }
 
 wanted_series() {  # print each series a game or the default uses, or the user chose to keep
     {
         vdf_tool used 2>/dev/null | while read -r v; do series_of "$v"; done
-        cat "$KEEP_FILE" 2>/dev/null
+        grep -x '[0-9]\+' "$KEEP_FILE" 2>/dev/null
     } | sort -u
 }
 
@@ -581,12 +582,13 @@ cleanup_section() {  # print the clean-up heading once, a blank line after that
 
 remove_old() {  # remove_old MAIN_SERIES -> offer to delete what nothing needs
     # 1) older builds of a series and wrong-type builds, 2) older series nobody uses
-    local main="$1" all=() used=() wanted=() series=() leftover=() old=() kept=() builds=()
+    local main="$1" all=() used=() wanted=() series=() leftover=() old=() kept=() builds=() pinned=()
     local v s size any_wrong=0 all_wrong=1 default=n cleanup_shown=0
     declare -A newest=()
     mapfile -t all < <(installed_versions)
     mapfile -t used < <(vdf_tool used 2>/dev/null)
     mapfile -t wanted < <(wanted_series)
+    mapfile -t pinned < <(grep -vx '[0-9]*' "$KEEP_FILE" 2>/dev/null)  # exact builds from --install
     for v in "${all[@]}"; do
         wrong_arch "$v" && continue
         s=$(series_of "$v")
@@ -601,6 +603,7 @@ remove_old() {  # remove_old MAIN_SERIES -> offer to delete what nothing needs
             s=$(series_of "$v")
             contains "$s" "${leftover[@]}" && continue  # asked about as a whole below
             [[ "${newest[x$s]}" == "$v" ]] && continue
+            contains "$v" "${pinned[@]}" && continue  # installed on purpose with --install
         fi
         if contains "$v" "${used[@]}"; then
             kept+=("$v")
@@ -911,6 +914,8 @@ run_install() {  # install one specific version, e.g. an older series for a sing
     scan_installed
     fetch_version "$INSTALL_VERSION"
     keep_series "$(series_of "$latest")"  # installed on purpose, so never offer to delete it
+    # An exact version may be older than another build of its series: keep that build too
+    [[ "$INSTALL_VERSION" == GE-Proton* ]] && keep_series "$latest"
     if contains "$latest" "${usable[@]}"; then
         ok "${B}$latest${R} is already installed."
     else

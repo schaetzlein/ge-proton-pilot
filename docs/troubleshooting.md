@@ -84,6 +84,6 @@ When you double-click the icon:
 The window stays open at the end until you press **Enter**, so you can read
 what happened.
 
-## How do I get rid of an older series I kept?
+## How do I get rid of a series or version I kept?
 
 See [The keep file](how-it-works.md#the-keep-file).

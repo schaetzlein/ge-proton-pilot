@@ -34,7 +34,8 @@ Each time you run `./ge-proton-pilot.sh` without options, the script:
    type `y`.
 7. **Offers to clean up.** If older builds are still installed, it shows how
    much space they use and asks whether to delete them. Every version Steam
-   is set to use is always kept. If every version in the list is of the
+   is set to use, and every exact version you installed with `--install`,
+   is always kept. If every version in the list is of the
    wrong type for this PC, the suggested answer is yes, since they can't
    run anyway. Otherwise nothing is deleted unless you type `y`. An older
    series that no game uses, for example GE-Proton10 left over from before
@@ -58,8 +59,9 @@ From then on, each series is treated separately:
 - A series you installed with `--install` or through the question about
   older series is never offered for deletion as a whole. Like in every
   series, an older build no game uses is still offered once a newer build
-  of the same series is installed, for example GE-Proton10-20 next to
-  GE-Proton10-34.
+  of the same series is installed, unless you installed that exact build
+  with `--install` (for example `--install GE-Proton10-20` next to
+  GE-Proton10-34).
 - An older series that no game uses is probably left over from when it was
   the newest. Clean-up asks once whether to delete it.
 - When you switch the default to a new build, only games on the same series
@@ -73,15 +75,17 @@ devices. On ARM devices the script doesn't offer them.
 
 ### The keep file
 
-The script remembers the series it must not offer for deletion in
-`~/.config/ge-proton-pilot/keep` (one series number per line). A number is
+The script remembers the series and versions it must not offer for
+deletion in
+`~/.config/ge-proton-pilot/keep`, one entry per line. A series number is
 added when you keep a series during clean-up, install one with `--install`
-or install one through the question about older series. If you remove a
-number from the file (or delete the file), clean-up asks about that series
-again once no game uses it.
+or install one through the question about older series. An exact version
+you install with `--install`, such as `GE-Proton10-20`, is added by its
+full name. If you remove a line from the file (or delete the file),
+clean-up offers that series or build again once no game uses it.
 
-To remove a series you kept, either remove its number from the keep file
-and let clean-up ask, or close Steam and delete its folder from
+To remove a series or build you kept, either remove its line from the keep
+file and let clean-up ask, or close Steam and delete its folder from
 `compatibilitytools.d` in Steam's folder (for standard Steam,
 `~/.steam/steam/compatibilitytools.d`).
 

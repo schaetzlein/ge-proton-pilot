@@ -158,7 +158,7 @@ single tasks and for running it from other scripts or on a schedule:
 |---|---|
 | `--check` | Only checks. Prints whether an update is available or Steam isn't using the newest version yet, and changes nothing. |
 | `--auto` | Installs the newest version and makes it Steam's default **without asking**. Only runs while Steam is closed. Games you set to a specific version and old versions are left alone. |
-| `--install VERSION` | Installs one version **without** changing Steam's default, for example for a game that needs an older one. `VERSION` is a series like `10` (its newest release) or an exact version like `GE-Proton10-34` (without `-x86_64` at the end). Clean-up won't offer that series as a whole for deletion afterwards. Steam may stay open; restart it afterwards so the version shows up. |
+| `--install VERSION` | Installs one version **without** changing Steam's default, for example for a game that needs an older one. `VERSION` is a series like `10` (its newest release) or an exact version like `GE-Proton10-34` (without `-x86_64` at the end). Clean-up never offers that series, or an exact version installed this way, for deletion afterwards. Steam may stay open; restart it afterwards so the version shows up. |
 | `--steam KIND` | Which Steam to use if more than one is installed: `native`, `flatpak` or `snap`. Needed with `--check`, `--auto` or `--install` in that case. |
 | `-h`, `--help` | Shows a short help text. |
 

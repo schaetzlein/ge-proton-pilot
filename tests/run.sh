@@ -193,6 +193,18 @@ test_installed_series_is_never_offered_for_deletion() {
     assert_installed GE-Proton10-34
 }
 
+test_exact_installed_build_is_never_offered_for_deletion() {
+    publish_history
+    add_installed GE-Proton10-34 "$NEW"
+    write_config "$NEW"
+    run_script '' --install GE-Proton10-33
+    assert_installed GE-Proton10-33 &&
+    run_script '\n'
+    assert_no_output "Clean up" &&
+    assert_installed GE-Proton10-33 &&
+    assert_installed GE-Proton10-34
+}
+
 test_cleanup_keeps_versions_games_use() {
     publish_history
     add_installed GE-Proton10-33 GE-Proton10-34 "$OLD" "$NEW"

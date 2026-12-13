@@ -16,9 +16,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The docs now say how to update the script itself (download it again),
   that `--install` and the offer of older series also add to the keep file,
   that clean-up suggests yes when every listed version is of the wrong
-  type for this PC, that `--install` protects a series only as a whole (an
-  older build of it is still offered for deletion), and that only a wrong
-  default is fixed automatically, not a wrong version a single game uses.
+  type for this PC, and that only a wrong default is fixed automatically,
+  not a wrong version a single game uses.
 - New answers for "Steam was not found", a missing program, GE-Proton not
   showing up in Steam's list, and `--auto` before the one-time setup.
 
@@ -27,3 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `--check` returned 0 ("Up to date") when the newest version was installed
   but Steam had never saved a compatibility setting, so Steam wasn't using
   it. It now returns 10 and says that the one-time setup in Steam is needed.
+- Clean-up offered an exact version installed with `--install` (for example
+  `--install GE-Proton10-20`) for deletion on the next run when a newer
+  build of the same series was installed. Such builds are now kept; the
+  keep file lists them by name.
