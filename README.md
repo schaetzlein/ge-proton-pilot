@@ -179,9 +179,8 @@ series or an exact version, run:
 ```
 
 This doesn't change Steam's default. To choose a version for one game,
-right-click the game in Steam → **Properties** → **Compatibility**, turn on
-**Force the use of a specific Steam Play compatibility tool**, and pick the
-version.
+right-click the game in Steam → **Properties** → **Compatibility**, and pick
+the version under **Select compatibility tool**.
 
 From then on, each series is treated separately:
 
@@ -215,9 +214,8 @@ need to do them once:
 1. Open Steam.
 2. Click **Steam** (top left), then **Settings**.
 3. Click **Compatibility** on the left.
-4. Turn on **Enable Steam Play for all other titles**.
-5. In the list below it, choose the GE-Proton version the script installed.
-6. Click **Restart** when Steam asks.
+4. Under **Default compatibility tool**, choose the GE-Proton version the
+   script installed.
 
 After that, the script switches versions for you automatically.
 

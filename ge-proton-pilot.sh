@@ -309,9 +309,7 @@ manual_setup_box() {  # manual_setup_box NAME
         "${B}1.${R} Open Steam." \
         "${B}2.${R} Click ${B}Steam${R} (top left) → ${B}Settings${R}." \
         "${B}3.${R} Click ${B}Compatibility${R} on the left." \
-        "${B}4.${R} Turn on ${B}Enable Steam Play for all other titles${R}." \
-        "${B}5.${R} In the list below it, choose ${B}$1${R}." \
-        "${B}6.${R} Click ${B}Restart${R} when Steam asks."
+        "${B}4.${R} Under ${B}Default compatibility tool${R}, choose ${B}$1${R}."
 }
 
 # ---------- Actions ----------
@@ -540,9 +538,9 @@ update_older_series() {  # update_older_series MAIN_SERIES -> offer each wanted 
 per_game_steps() {  # per_game_steps NAME -> how to set one game to NAME in Steam
     line "Steam's default was not changed. To use $1 for one game:"
     line "  ${B}1.${R} In your Steam library, right-click the game → ${B}Properties${R}."
-    line "  ${B}2.${R} Click ${B}Compatibility${R} and turn on ${B}Force the use of a specific${R}"
-    line "     ${B}Steam Play compatibility tool${R}."
-    line "  ${B}3.${R} Choose ${B}$1${R} in the list."
+    line "  ${B}2.${R} Click ${B}Compatibility${R} on the left."
+    line "  ${B}3.${R} Under ${B}Select compatibility tool${R},"
+    line "     choose ${B}$1${R}."
 }
 
 offer_older_series() {  # offer_older_series MAIN_SERIES -> install the two series before it to test a game

@@ -250,7 +250,7 @@ test_offers_older_series_to_try() {
     assert_installed GE-Proton10-34 &&
     assert_installed GE-Proton9-27 &&
     assert_not_downloaded GE-Proton10-33.tar.gz &&
-    assert_output "Choose GE-Proton10-34 or GE-Proton9-27 in the list." &&
+    assert_output "choose GE-Proton10-34 or GE-Proton9-27." &&
     assert_mapping 0 "$NEW" &&
     assert_backups 0 &&
     { [[ "$(sort "$HOME/.config/ge-proton-pilot/keep")" == $'10\n9' ]] || fail_test "keep file: $(cat "$HOME/.config/ge-proton-pilot/keep")"; }
@@ -264,7 +264,7 @@ test_offers_older_series_pick_one() {
     run_script 'y\nn\n\n\n'
     assert_not_installed GE-Proton10-34 &&
     assert_installed GE-Proton9-27 &&
-    assert_output "Choose GE-Proton9-27 in the list."
+    assert_output "choose GE-Proton9-27."
 }
 
 test_older_series_offer_declined_by_default() {
